@@ -1,28 +1,59 @@
-# BookOrbit on Umbrel
+# BookOrbit na Umbrel
 
-A personal library for reading ebooks, comics and audiobooks
+Osobista biblioteka do czytania e-booków, komiksów i słuchania audiobooków.
 
-## First launch
+## Pierwsze uruchomienie
 
-1. Install **BookOrbit** from Denny’s Community Store and open it from your dashboard. In the setup wizard, paste the **default password shown by Umbrel** into the setup token field. Choose your own administrator username, email and password. Use that account for subsequent sign-ins.
-2. In Umbrel Files, copy books into **Downloads → BookOrbit → Books**. Create a library in BookOrbit, select `/books` and start the scan. Drop new files into **Downloads → BookOrbit → Inbox** to review them in **Library Dock** before filing them.
-3. You can point either folder at another location under **BookOrbit → Settings → Folder access** in Umbrel. Choose separate locations for the library and inbox. BookOrbit can organize and write to the selected folders.
+1. Zainstaluj BookOrbit ze sklepu Denny’s Community Store i uruchom aplikację z pulpitu Umbrel. W kreatorze konfiguracji wklej domyślne hasło wyświetlane przez Umbrel w polu tokenu konfiguracji. Następnie wybierz własną nazwę użytkownika administratora, adres e-mail i hasło. Tego konta będziesz używać przy kolejnych logowaniach.
 
-The local HTTPS address uses port **6061**. For Kobo, KOReader or OPDS, follow the integration instructions in BookOrbit and use a server certificate your device trusts. If you use your own HTTPS domain, set `APP_URL` to that address in the app’s Umbrel environment settings so generated links and callbacks use it.
+2. W aplikacji Umbrel Files skopiuj książki do folderu Downloads → BookOrbit → Books. Następnie utwórz bibliotekę w BookOrbit, wybierz ścieżkę /books i rozpocznij skanowanie. Nowe pliki umieszczaj w folderze Downloads → BookOrbit → Inbox, aby móc je przejrzeć w sekcji Library Dock przed dodaniem ich do biblioteki.
 
-## Moving from BookLore
+3. Możesz wskazać inne lokalizacje dla obu folderów w Umbrel, przechodząc do BookOrbit → Settings → Folder access. Wybierz osobne lokalizacje dla biblioteki i skrzynki odbiorczej (Inbox). BookOrbit może porządkować pliki i zapisywać dane w wybranych folderach.
 
-BookOrbit has its own PostgreSQL database and book folders. You can try it while keeping BookLore and its MariaDB database available.
+Lokalny adres HTTPS korzysta z portu 6061. Aby używać Kobo, KOReader lub OPDS, postępuj zgodnie z instrukcjami integracji w BookOrbit i użyj certyfikatu serwera, któremu Twoje urządzenie ufa.
 
-1. Back up BookLore and copy its book files into the new library. With this store’s BookLore package the default book directory is `app-data/denny-booklore/data/books` under the Umbrel data directory. Scan the copy in BookOrbit before editing metadata or starting an import. Create the BookOrbit accounts that should receive each reader’s progress.
-2. Check the source version before importing metadata. This store’s BookLore **1.2.1** keeps filenames in `book`. BookOrbit’s importer requires a `book_file` table. For this version, restore the BookLore backup to a separate instance and upgrade that copy to a compatible BookLore release. The upstream migration guide lists **2.2.2** as tested. If you just want to read the books, the scan in step 1 is sufficient.
-3. In **Settings → Maintenance → Import from Booklore**, connect the wizard to the compatible MariaDB database with a read-only account. If the restored database runs in Docker on the same Umbrel, you can attach that database container temporarily to `denny-bookorbit_library` with a unique network alias and enter that alias as the database host. Use its internal port `3306`. The optional media root is only needed for importing source cover images.
-4. Map the source users and library paths to their BookOrbit counterparts. Run a dry run and review matched books, unmatched files and warnings. Start the import when the preview matches your collection. Keep the backup until you have checked a few books, highlights and reading positions. PDF annotations and some reader preferences do not transfer.
+Jeśli korzystasz z własnej domeny HTTPS, ustaw zmienną APP_URL na ten adres w ustawieniach środowiska aplikacji Umbrel. Dzięki temu generowane linki i wywołania zwrotne (callbacks) będą korzystać z właściwego adresu.
+
+## Migracja z BookLore
+
+BookOrbit korzysta z własnej bazy danych PostgreSQL i własnych folderów z książkami. Możesz go przetestować, pozostawiając BookLore i jego bazę danych MariaDB bez zmian.
+
+1. Wykonaj kopię zapasową BookLore i skopiuj pliki książek do nowej biblioteki. W pakiecie BookLore dostępnym w tym sklepie domyślny katalog z książkami znajduje się w lokalizacji app-data/denny-booklore/data/books w katalogu danych Umbrel.
+
+Przed edycją metadanych lub rozpoczęciem importu przeskanuj skopiowane pliki w BookOrbit. Utwórz konta BookOrbit dla użytkowników, których postępy w czytaniu mają zostać przeniesione.
+
+2. Przed importem metadanych sprawdź wersję źródłową BookLore.
+
+Wersja 1.2.1 BookLore dostępna w tym sklepie przechowuje nazwy plików w tabeli book. Importer BookOrbit wymaga tabeli book_file.
+
+W przypadku tej wersji należy przywrócić kopię zapasową BookLore w osobnej instancji, a następnie zaktualizować tę kopię do zgodnej wersji BookLore. W oficjalnym przewodniku migracji jako przetestowaną wskazano wersję 2.2.2.
+
+Jeśli chcesz po prostu czytać książki, samo skanowanie wykonane w kroku 1 jest wystarczające.
+
+3. Przejdź do Settings → Maintenance → Import from Booklore i połącz kreator z kompatybilną bazą danych MariaDB, używając konta z uprawnieniami tylko do odczytu.
+
+Jeśli przywrócona baza danych działa w Dockerze na tym samym Umbrel, możesz tymczasowo podłączyć jej kontener do sieci denny-bookorbit_library, nadając mu unikalny alias sieciowy. Następnie wpisz ten alias jako adres hosta bazy danych.
+
+Użyj wewnętrznego portu 3306. Opcjonalna ścieżka katalogu multimediów (media root) jest potrzebna wyłącznie wtedy, gdy chcesz zaimportować oryginalne obrazy okładek.
+
+4. Przyporządkuj użytkowników i ścieżki bibliotek ze źródłowego BookLore do ich odpowiedników w BookOrbit.
+
+Uruchom import próbny (dry run) i sprawdź dopasowane książki, niedopasowane pliki oraz ostrzeżenia.
+
+Rozpocznij właściwy import, gdy podgląd będzie zgodny z zawartością Twojej kolekcji.
+
+Zachowaj kopię zapasową do czasu sprawdzenia kilku książek, wyróżnień tekstu (highlights) i pozycji czytania. Adnotacje w plikach PDF oraz niektóre preferencje czytnika nie zostaną przeniesione.
 
 [BookOrbit migration guide](https://bookorbit.app/migration/) · [BookLore releases](https://github.com/booklore-app/booklore/releases)
 
-## Backup
+## Kopia zapasowa
 
-Back up the app data, both selected media folders and your Umbrel seed. The app data contains the database and BookOrbit’s covers and settings. The seed protects credentials stored for migrations and optional integrations. Stop BookOrbit before making a manual filesystem copy of the database.
+Wykonuj kopię zapasową danych aplikacji, obu wybranych folderów z plikami multimedialnymi oraz klucza seed Umbrel.
+
+Dane aplikacji zawierają bazę danych oraz okładki i ustawienia BookOrbit.
+
+Klucz seed zabezpiecza dane uwierzytelniające przechowywane na potrzeby migracji i opcjonalnych integracji.
+
+Przed ręcznym kopiowaniem bazy danych z systemu plików zatrzymaj BookOrbit.
 
 [BookOrbit 3.11.0 source](https://github.com/bookorbit/bookorbit/tree/v3.11.0) · [Reader and device guides](https://bookorbit.app/) · [Community request](https://github.com/dennysubke/dennys-umbrel-app-store/issues/99)
