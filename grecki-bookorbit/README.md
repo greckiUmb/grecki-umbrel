@@ -56,4 +56,4 @@ Klucz seed zabezpiecza dane uwierzytelniające przechowywane na potrzeby migracj
 
 Przed ręcznym kopiowaniem bazy danych z systemu plików zatrzymaj BookOrbit.
 
-[BookOrbit 3.11.0 source](https://github.com/bookorbit/bookorbit/tree/v3.11.0) · [Reader and device guides](https://bookorbit.app/) · [Community request](https://github.com/dennysubke/dennys-umbrel-app-store/issues/99)
+[BookOrbit 3.14.0 source](https://github.com/bookorbit/bookorbit/releases/tag/v3.14.0) · [Reader and device guides](https://bookorbit.app/)
