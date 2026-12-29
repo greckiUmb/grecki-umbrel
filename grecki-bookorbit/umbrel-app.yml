@@ -1,0 +1,53 @@
+manifestVersion: "2.0"
+id: grecki-bookorbit
+name: BookOrbit (Grecki)
+tagline: Osobista biblioteka do czytania e-booków, komiksów i audiobooków
+category: files
+version: "3.14.0"
+port: 6061
+requiresHttps: true
+icon: https://raw.githubusercontent.com/dennysubke/dennys-umbrel-app-gallery/main/denny-bookorbit/logo.png
+description: |-
+  Uporządkuj swoje e-booki, pliki PDF, komiksy i audiobooki na jednej półce. Czytaj w przeglądarce, słuchaj audiobooków lub synchronizuj postępy czytania z czytnikami Kobo i KOReader. Każdy czytelnik ma własny postęp, zakładki i zaznaczenia. Funkcja Smart Scopes pozwala tworzyć półki na podstawie reguł, takich jak gatunek, ocena czy status czytania.
+
+  Otwórz BookOrbit i użyj domyślnego hasła pokazanego przez Umbrel jako tokenu konfiguracyjnego. Wybierz własną nazwę użytkownika i hasło administratora. Skopiuj książki do Pliki → Pobrane → BookOrbit → Books, a następnie utwórz bibliotekę w BookOrbit i wybierz katalog /books. Dla plików, które chcesz najpierw przejrzeć, użyj folderu Inbox i otwórz Library Dock.
+
+  BookOrbit instaluje się obok BookLore. Aby przenieść postępy czytania i metadane, najpierw przeskanuj kopię swoich książek, a następnie skorzystaj z poradnika migracji podlinkowanego w pliku README pakietu. Starsza baza danych BookLore 1.2.1 wymaga wcześniejszego przygotowania przed importem.
+releaseNotes: |-
+  Updated to BookOrbit 3.14.0 (Discover, reading timeline and updated audiobook player).
+developer: BookOrbit contributors
+website: https://bookorbit.app
+repo: https://github.com/bookorbit/bookorbit
+support: https://github.com/dennysubke/dennys-umbrel-app-store/issues
+submitter: grecki
+submission: https://github.com/dennysubke/dennys-umbrel-app-store/issues/99
+gallery:
+  - https://raw.githubusercontent.com/dennysubke/dennys-umbrel-app-gallery/main/denny-bookorbit/1.webp
+  - https://raw.githubusercontent.com/dennysubke/dennys-umbrel-app-gallery/main/denny-bookorbit/2.webp
+  - https://raw.githubusercontent.com/dennysubke/dennys-umbrel-app-gallery/main/denny-bookorbit/3.webp
+dependencies: []
+path: ""
+defaultUsername: ""
+defaultPassword: ""
+deterministicPassword: true
+storage:
+  dataRoot: data
+folderAccess:
+  - id: books
+    name: Book library
+    note: Books to scan, read and organize. Defaults to Downloads/BookOrbit/Books.
+    mounts:
+      - service: web
+        targetPath: /books
+        readOnly: false
+  - id: inbox
+    name: Library Dock inbox
+    note: New files to review and file in a library. Defaults to Downloads/BookOrbit/Inbox.
+    mounts:
+      - service: web
+        targetPath: /inbox
+        readOnly: false
+environment:
+  - name: APP_URL
+    services: [web]
+    note: Full HTTPS address for generated links, Kobo and sign-in callbacks. Defaults to the local Umbrel address. Set this when using your own domain.
