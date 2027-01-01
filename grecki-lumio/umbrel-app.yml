@@ -14,13 +14,11 @@ description: |-
 
   Your media stays on your Umbrel. Gallery links work on your local network by default. To share them outside your network, configure your own HTTPS address and reverse proxy. For private work, set a password before publishing a gallery.
 releaseNotes: |-
-  Updated fork to Lumio 1.8.0 (prefix: grecki-lumio). Verify upstream 1.8.0 build/migration changes before deploying.
+  Initial release of grecki-lumio tracking Lumio v1.8.0.
 developer: Markus Thiel
 website: https://lumio-app.de
 repo: https://github.com/markusthiel/lumio
-support: https://github.com/dennysubke/dennys-umbrel-app-store/issues
-submitter: dennysubke
-submission: https://github.com/dennysubke/dennys-umbrel-app-store/pull/226
+support: https://github.com/markusthiel/lumio/issues
 gallery:
   - https://raw.githubusercontent.com/dennysubke/dennys-umbrel-app-gallery/main/denny-lumio/1.webp
   - https://raw.githubusercontent.com/dennysubke/dennys-umbrel-app-gallery/main/denny-lumio/2.webp
