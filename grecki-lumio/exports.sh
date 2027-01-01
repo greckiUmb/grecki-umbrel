@@ -1,4 +1,4 @@
-export APP_GRECKI_LUMIO_REVISION="<COMMIT_SHA_1_8_0>"
+export APP_GRECKI_LUMIO_REVISION="v1.8.0"
 export APP_GRECKI_LUMIO_DB="$(derive_entropy "app-${EXPORTS_APP_ID}-postgres")"
 export APP_GRECKI_LUMIO_REDIS="$(derive_entropy "app-${EXPORTS_APP_ID}-redis")"
 export APP_GRECKI_LUMIO_JWT="$(derive_entropy "app-${EXPORTS_APP_ID}-jwt")"
