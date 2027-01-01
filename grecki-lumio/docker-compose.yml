@@ -36,7 +36,6 @@ services:
     environment:
       APP_HOST: grecki-lumio_web_1
       APP_PORT: 8080
-      # Visitors authenticate with Lumio's gallery links and passwords.
       PROXY_AUTH_ADD: "false"
     networks: [default, entrance]
 
